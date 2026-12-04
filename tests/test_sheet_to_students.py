@@ -95,6 +95,11 @@ class SheetToStudentsTest(unittest.TestCase):
         students, _ = sts.parse(sts.read_tables(raw))
         self.assertEqual(students[0][0], "Төлеуғазы Алдияр")
 
+    def test_headers_ignore_spaces_and_hyphens(self):
+        # «5 поток» renamed its columns «НовыйКоуч» / «Ex- Коуч»
+        cols = sts.map_header(["ФИО ребенка", "Расписание", "Ex- Коуч ", "НовыйКоуч ", "Почта тумо"])
+        self.assertEqual(cols, {"name": 0, "schedule": 1, "ex": 2, "coach": 3, "email": 4})
+
     def test_row_colours_give_the_status(self):
         tabs = {"ВТ ПТ 1430": [HEADER,
                                row("Активный Ученик", "Вторник", "Almas", "Almas", email="a@tumo.world"),
