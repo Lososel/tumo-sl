@@ -1,5 +1,5 @@
 {"fields":["name", "day", "time", "coach", "exCoach", "stage", "email", "room", "status", "workshops"],
-"updated":"2026-12-07T04:44:36+00:00",
+"updated":"2026-12-07T04:54:36+00:00",
 "students":[
 ["Аскерұлы Есбер","Понедельник","10:30-12:30","Gulnaz","Gulnaz","Самообучение","askeruly.esber@tumo.world","","",[]],
 ["Таир Карабалиев","Понедельник","10:30-12:30","Gulnaz","Aruzhan","Самообучение","tair.karabaliev@tumo.world","","",[]],
@@ -1388,7 +1388,7 @@
 ["Мухамметжанова Асия","Пятница","14:30-16:30","Almas","Aruzhan","Самообучение","asiya.mukhammetzhanova@tumo.world","","",[]],
 ["Третьякова Ксения Игоревна","Пятница","14:30-16:30","Almas","Gulim (Elmira)","Самообучение","ksenia.tretyakova@tumo.world","","",[]],
 ["Қасымбек Диас","Пятница","14:30-16:30","Almas","Nazym (Akbota)","Самообучение","dias.kasymbek@tumo.world","","",[]],
-["Клышева Гульсара Куанышевна","Пятница","14:30-16:30","Aruzhan","Aruzhan","Самообучение","gulsara.klysheva@tumo.world","","",[["Моушн Графика I","3 этаж, WR 7","Санакбеков Алишер","Вт, Пт 14:30–16:30","2026-11-24","2026-12-20",""]]],
+["Клышева Гульсара Куанышевна","","","","","Самообучение","","","inactive",[]],
 ["Сабанчи Сара Ерікқызы","Пятница","14:30-16:30","Aruzhan","Aruzhan","Самообучение","sara.sabanchi@tumo.world","","",[]],
 ["Мәди Мұзаффар Сапарұлы","Пятница","14:30-16:30","Aruzhan","Aruzhan","Самообучение","muzaffar.madi@tumo.world","","",[]],
 ["Мадиева Султана Сапаровна","Пятница","14:30-16:30","Aruzhan","Aruzhan","Самообучение","sultana.madieva@tumo.world","","",[["Моушн Графика I","3 этаж, WR 7","Санакбеков Алишер","Вт, Пт 14:30–16:30","2026-11-24","2026-12-20","",[["Easing in Motion Graphics","Awarded"],["Tell a Story with Motion Graphics","Working"],["Transforming a Story","Awarded"]]]]],
