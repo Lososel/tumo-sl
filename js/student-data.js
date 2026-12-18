@@ -300,15 +300,16 @@
   // Current and next workshop of a student and the alerts to show:
   //   current: running today (start <= today <= end; missing dates count as open-ended)
   //   next:    the earliest one that hasn't started yet
+  //   previous: the latest one that has already finished («Прошедший воркшоп»)
   //   nextSoon: next starts within `soonDays` days (default 14) -> «скоро новый воркшоп»
   //   changed:  current or next was changed within `soonDays` days -> «воркшоп изменён»
   function workshopTimeline(rec, now, soonDays) {
     const days = soonDays || 14;
     const today = new Date((now || new Date()).getFullYear(), (now || new Date()).getMonth(), (now || new Date()).getDate());
-    const list = (rec.workshops || []).filter(w => {
-      const end = workshopEnd(w);
-      return !end || end >= today;                     // finished workshops are dropped
-    });
+    const all = rec.workshops || [];
+    const done = w => { const end = workshopEnd(w); return !!end && end < today; };
+    const list = all.filter(w => !done(w));              // finished workshops aren't current/next
+    const previous = all.filter(done).sort((a, b) => workshopEnd(a) - workshopEnd(b)).pop() || null;
     const started = w => { const s = isoDay(w.start); return !s || s <= today; };
     const current = list.filter(started).pop() || null; // the latest one already running
     const next = list.find(w => !started(w)) || null;
@@ -319,7 +320,7 @@
       return diff >= 0 && diff <= days;
     };
     return {
-      current, next,
+      current, next, previous,
       nextSoon: !!(next && within(next.start, 1)),
       changed: [current, next].some(w => w && within(w.changed, -1))
     };

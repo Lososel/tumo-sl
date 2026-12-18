@@ -241,6 +241,7 @@ test('workshopTimeline: current / next workshop and the alerts', () => {
   let tl = S.workshopTimeline(rec([WS('Old', '', '2026-09-01', '2026-09-30'), WS('Robotics', '', '2026-10-01', '2026-10-31'),
                                    WS('Game Dev', '', '2026-11-03', '2026-11-27', '2026-10-29'), WS('Later', '', '2026-12-01', '')]), now);
   assert.strictEqual(tl.current.title, 'Robotics');      // finished «Old» is dropped
+  assert.strictEqual(tl.previous.title, 'Old');         // …and shown as «Прошедший воркшоп»
   assert.strictEqual(tl.next.title, 'Game Dev');         // the earliest not yet started
   assert.strictEqual(tl.nextSoon, true);                 // starts in 4 days
   assert.strictEqual(tl.changed, true);                  // changed yesterday
@@ -250,6 +251,10 @@ test('workshopTimeline: current / next workshop and the alerts', () => {
   assert.deepStrictEqual([tl.current.title, tl.next], ['No dates', null]);   // undated = current
   tl = S.workshopTimeline(rec([]), now);
   assert.deepStrictEqual([tl.current, tl.next, tl.nextSoon, tl.changed], [null, null, false, false]);
+  // December over, January not started yet: previous = December, next = January
+  tl = S.workshopTimeline(rec([WS('Robotics I', '', '2026-11-23', '2026-12-20'), WS('3D Modeling II', '', '2027-01-11', '2027-02-07')]),
+                          new Date(2026, 11, 25, 12));
+  assert.deepStrictEqual([tl.previous.title, tl.current, tl.next.title], ['Robotics I', null, '3D Modeling II']);
 });
 
 test('workshop dates: one month, clipped to the days the group meets', () => {

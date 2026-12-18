@@ -548,15 +548,27 @@ def read_december_groups(raw, info=None, today=None):
     info = info or {}
     today = today or datetime.date.today()
     wb = openpyxl.load_workbook(io.BytesIO(raw), data_only=True, read_only=True)
-    # the tab you edit is «Декабрь по группам»; copies like «Декабрь по группам (live)» are used only without it
+    # one tab per cycle: «Декабрь по группам» (the cycle that ran), «Январь по группам» (the next one)…;
+    # copies like «Декабрь по группам (live)» are used only when no tab is named exactly «<месяц> по группам»
     tabs = [w for w in wb.worksheets if DECEMBER_TAB_RE.search(w.title)]
-    ws = next((w for w in tabs if w.title.strip().lower() == "декабрь по группам"), tabs[0] if tabs else None)
-    if ws is None:
-        return []
+    exact = [w for w in tabs if MONTH_TAB_RE.fullmatch(w.title.strip())]
+    out = []
+    for ws in exact or tabs[:1]:
+        out += _read_month_groups(ws, info, today)
+    return out
+
+
+MONTH_TAB_RE = re.compile(r"[А-Яа-яЁё]+\s+по\s+группам", re.I)
+
+
+def _read_month_groups(ws, info, today):
+    import datetime
+
     rows = [list(r) for r in ws.iter_rows(values_only=True)]
     first = clean_ws(rows[0][0] if rows and rows[0] else "")
     m = re.search(r"(\d{1,2})\.(\d{1,2})\s*[–—-]\s*(\d{1,2})\.(\d{1,2})", first)
     if not m:
+        print(f"  [{ws.title}] в первой ячейке нет дат («Январь (11.01–07.02)…») — вкладка пропущена", file=sys.stderr)
         return []
     year = today.year
     start = datetime.date(year, int(m.group(2)), int(m.group(1)))
@@ -598,12 +610,11 @@ def read_december_groups(raw, info=None, today=None):
 
 
 def drop_waitlisted(students, workshop_rows):
-    """A student on a workshop's waiting list («Декабрь по группам») gets no upcoming workshop at all."""
-    names = {w["student"] for w in workshop_rows if w.get("waitlist") and w.get("student")}
+    """A student on a workshop's waiting list («Декабрь по группам») gets no workshop of that cycle at all."""
+    cycles = {(w["student"], w["start"][:7]) for w in workshop_rows if w.get("waitlist") and w.get("student")}
     for s in students:
-        if s[0] in names:
-            s[9][:] = []
-    return names
+        s[9][:] = [x for x in s[9] if (s[0], str(x[4])[:7]) not in cycles]
+    return {n for n, _ in cycles}
 
 
 LATIN = dict(zip("абвгдеёжзийклмнопрстуфхцчшщъыьэюяәғқңөұүһі",
@@ -983,7 +994,7 @@ def main():
             for w in workshop_rows:
                 if not w.get("activities"):
                     w.pop("activities", None)
-            print(f"Воркшопы из «Декабрь по группам»: {len(dec)} учеников (только следующий воркшоп)")
+            print(f"Воркшопы из вкладок «<Месяц> по группам»: {len(dec)} записей (прошедший / текущий / следующий цикл)")
     unmatched = attach_workshops(students, workshop_rows)
     drop_waitlisted(students, workshop_rows)
     if workshop_rows:

@@ -105,6 +105,12 @@ with `tools/sheet_to_students.py`. Tests: `python3 -m unittest discover -s tests
   upcoming workshop at all (`drop_waitlisted`), even if enrolled in another group. Dates from the tab's first cell «Декабрь
   (23.11–20.12)» (Вт/Пт a day later). Matched by username@tumo.world, else by the Latin name; activities from
   «Upcoming»; room/leader/title from «Кабинеты и лидеры». The link column is never published.
+  **Every tab named exactly «<Месяц> по группам» is one cycle** («Декабрь по группам» 23.11–20.12 = the past workshop,
+  «Январь по группам» 11.01–07.02 = the upcoming one); copies like «… (live)» are read only when no exact tab exists.
+  The dates must be in the tab's first cell («Январь (11.01–07.02): …»), else the tab is skipped with a log line. Names
+  there may be «Имя Фамилия» in Latin. A waiting list takes away only that cycle's workshop.
+  The card shows the latest finished workshop as «Прошедший воркшоп» (KZ «Өткен воркшоп», muted, no calendar button,
+  `previous` in `workshopTimeline`), below «Текущий» / «Следующий».
 - **The site shows the running and the upcoming workshop** (`SHOW_WORKSHOPS = true` in `index.html`, since the
   December cycle started 23–24.11). `'next'` shows only the upcoming one (no running workshop, no «Воркшоп» stage,
   the SL schedule stays); `false` hides all workshop blocks.
