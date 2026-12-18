@@ -209,10 +209,11 @@ def canon_coach(raw):
 
 def map_header(row):
     cols = {}
+    squash = lambda t: re.sub(r"[\s\-]+", "", t)  # «НовыйКоуч», «Ex- Коуч»: spaces and hyphens don't matter
     for i, cell in enumerate(row):
-        h = clean_ws(cell).lower()
+        h = squash(clean_ws(cell).lower())
         for prefix, field in HEADERS.items():
-            if h.startswith(prefix) and field not in cols:
+            if h.startswith(squash(prefix)) and field not in cols:
                 cols[field] = i
                 break
     return cols

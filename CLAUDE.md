@@ -40,6 +40,8 @@ with `tools/sheet_to_students.py`. Tests: `python3 -m unittest discover -s tests
 - **«5 поток» → self-learning the same way:** its tick columns have the day pairs in the header row itself
   («Понедельник / Вторник», «Четверг / Пятница», columns O–P); one tick = the SL day, stage «Самообучение»; the coach
   stays «Коуч» (no ex-coach, badge «самообучение»). No tick → «Онбординг».
+  Since December its columns are «Ex- Коуч» (onboarding coach) and «НовыйКоуч» (SL coach), read like «4 поток»'s.
+  Header matching ignores spaces and hyphens («НовыйКоуч» = «Новый коуч», «Ex- Коуч» = «Ex-Коуч»).
 - Never publish phones, IIN, birth dates, parent details or non-`@tumo.world` emails.
 - The temporary password is only in the Render env var `TEMP_PASSWORD`, never in git. It is shown only on «6 поток» onboarding
   cards (`PASSWORD_STREAMS = ['6']` in `index.html`; rows from the stream file carry field 11 `stream` = "6").
