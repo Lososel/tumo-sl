@@ -307,9 +307,12 @@
     const days = soonDays || 14;
     const today = new Date((now || new Date()).getFullYear(), (now || new Date()).getMonth(), (now || new Date()).getDate());
     const all = rec.workshops || [];
-    const done = w => { const end = workshopEnd(w); return !!end && end < today; };
+    // finished once its last session has come (Вт/Пт 24.11–20.12: last session Пт 18.12 -> past from 18.12),
+    // so the cycle's last day already shows it as «Прошедший воркшоп»
+    const lastDay = w => { const r = workshopDates(w); return r ? r.to : workshopEnd(w); };
+    const done = w => { const end = lastDay(w); return !!end && end <= today; };
     const list = all.filter(w => !done(w));              // finished workshops aren't current/next
-    const previous = all.filter(done).sort((a, b) => workshopEnd(a) - workshopEnd(b)).pop() || null;
+    const previous = all.filter(done).sort((a, b) => lastDay(a) - lastDay(b)).pop() || null;
     const started = w => { const s = isoDay(w.start); return !s || s <= today; };
     const current = list.filter(started).pop() || null; // the latest one already running
     const next = list.find(w => !started(w)) || null;

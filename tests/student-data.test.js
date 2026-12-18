@@ -210,7 +210,7 @@ test('buildIcs: weekly class (SL main day / onboarding both days) and current + 
       [WS('Robotics, 1', 'Ср 15:00-17:00', '2026-10-01', '2026-10-31'), WS('Game Dev 2', 'Вт, Пт 16:30–18:30', '2026-11-03', '2026-11-27')]],
     ['Кумарбеков Диар', 'Понедельник', '10:30-12:30', 'Ayaulym', '', 'Онбординг', 'd@tumo.world', '3 этаж, 7 WR', ''],
     ['Шаймерденова Айша', '', '', '', '', 'Самообучение', '', '', 'inactive']] });
-  const opts = { now: new Date(2026, 9, 30, 9), location: 'TUMO Astana', classTitle: 'TUMO: самообучение', workshopTitle: 'TUMO: воркшоп' };
+  const opts = { now: new Date(2026, 9, 27, 9), location: 'TUMO Astana', classTitle: 'TUMO: самообучение', workshopTitle: 'TUMO: воркшоп' };
   const ics = S.buildIcs(sl, opts);
   assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
   assert.match(ics, /DTSTART;TZID=Asia\/Almaty:20261102T103000\r\n/);       // class: next Monday
@@ -231,7 +231,7 @@ test('buildIcs: weekly class (SL main day / onboarding both days) and current + 
   g = new URL(S.googleCalendarUrl(onb, opts));
   assert.strictEqual(g.searchParams.get('text'), 'TUMO: самообучение');
   assert.strictEqual(g.searchParams.get('recur'), 'RRULE:FREQ=WEEKLY;BYDAY=MO,TH');
-  assert.strictEqual(g.searchParams.get('dates'), '20261102T103000/20261102T123000');
+  assert.strictEqual(g.searchParams.get('dates'), '20261029T103000/20261029T123000');   // next Thursday
   assert.strictEqual(S.googleCalendarUrl(inactive, opts), '');
 });
 
@@ -255,6 +255,11 @@ test('workshopTimeline: current / next workshop and the alerts', () => {
   tl = S.workshopTimeline(rec([WS('Robotics I', '', '2026-11-23', '2026-12-20'), WS('3D Modeling II', '', '2027-01-11', '2027-02-07')]),
                           new Date(2026, 11, 25, 12));
   assert.deepStrictEqual([tl.previous.title, tl.current, tl.next.title], ['Robotics I', null, '3D Modeling II']);
+  // the last session's day already counts as past: Вт/Пт 24.11–20.12 ends with Пт 18.12
+  tl = S.workshopTimeline(rec([WS('3D Modeling II', 'Вт, Пт 16:30–18:30', '2026-11-24', '2026-12-20')]), new Date(2026, 11, 18, 9));
+  assert.deepStrictEqual([tl.previous && tl.previous.title, tl.current], ['3D Modeling II', null]);
+  tl = S.workshopTimeline(rec([WS('3D Modeling II', 'Вт, Пт 16:30–18:30', '2026-11-24', '2026-12-20')]), new Date(2026, 11, 17, 9));
+  assert.deepStrictEqual([tl.previous, tl.current.title], [null, '3D Modeling II']);
 });
 
 test('workshop dates: one month, clipped to the days the group meets', () => {
