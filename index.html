@@ -214,8 +214,15 @@
   .ws-block .ws-title{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);}
   .ws-block .ws-name{font-size:20px;font-weight:900;color:var(--black);margin-top:4px;}
   .ws-block .facts{margin:12px 0 0;}
+  .ws-block.ws-next{border-color:#0ea5e9;background:#f0f9ff;}
+  .ws-block.ws-next .ws-title{color:#0369a1;}
+  .ws-next .act-btn.primary{background:#0284c7;border-color:#0284c7;}
+  .ws-next .act-btn.primary:hover{background:#0369a1;border-color:#0369a1;}
+  .ws-upcoming .act-btn.primary{background:#ea580c;border-color:#ea580c;}
+  .ws-upcoming .act-btn.primary:hover{background:#c2410c;border-color:#c2410c;}
   .ws-block.ws-upcoming{border-color:#fb923c;background:#fff7ed;}
-  .ws-block.ws-past{opacity:.7;background:#f8f8f8;}
+  .ws-block.ws-upcoming .ws-title{color:#c2410c;}
+  .ws-block.ws-past{border-color:#cbd5e1;background:#f8fafc;opacity:.8;}
   .ws-block + .ws-block{margin-top:12px;}
   .ws-alert{margin-top:20px;display:flex;gap:10px;align-items:flex-start;background:#fff7ed;border:2px solid #fb923c;
     color:#9a3412;border-radius:12px;padding:12px 14px;font-weight:700;font-size:15px;}
@@ -1028,7 +1035,7 @@
       alerts.push(w.changed(isoToDate(ch)));
     }
     return alerts.map(a => `<div class="ws-alert" role="alert">⚠️ <span>${a}</span></div>`).join('')
-      + (tl.next ? workshopBlockHtml(r, tl.next, w.next, tl.nextSoon ? 'ws-upcoming' : '') : '')
+      + (tl.next ? workshopBlockHtml(r, tl.next, w.next, tl.nextSoon ? 'ws-next ws-upcoming' : 'ws-next') : '')
       + (tl.previous ? workshopBlockHtml(r, tl.previous, w.previous, 'ws-past') : '');
   }
   // the badge in the card's corner: the most urgent workshop news, else «Воркшоп» while one runs
