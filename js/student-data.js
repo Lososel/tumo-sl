@@ -364,10 +364,16 @@
 
   // Every query word must be the start of a *different* word of the name, in any order
   // (onboarding app rule). Longest query words are placed first to avoid greedy mis-pairing.
-  function matchesName(qTokens, nTokens) {
+  // Words in `exact` (1–2 letters: «Ан», «Ли», «Тё») must be a whole word of the name.
+  function matchesName(qTokens, nTokens, exact) {
     const free = nTokens.slice();
     for (const q of qTokens.slice().sort((a, b) => b.length - a.length)) {
       const i = free.findIndex(variants => variants.some(v => v.startsWith(q)));
+      if (i === -1) return false;
+      free.splice(i, 1);
+    }
+    for (const q of exact || []) {
+      const i = free.findIndex(variants => variants.includes(q));
       if (i === -1) return false;
       free.splice(i, 1);
     }
@@ -380,17 +386,20 @@
   // Whole-word matches are listed first.
   function searchStudents(records, query, maxResults) {
     const max = maxResults || MAX_RESULTS;
-    const q = queryTokens(query).filter(w => w.length >= MIN_QUERY_LETTERS);
-    if (q.length < MIN_QUERY_WORDS) return { status: 'short', results: [], total: 0 };
+    const all = queryTokens(query);
+    const q = all.filter(w => w.length >= MIN_QUERY_LETTERS);
+    // A short word counts only as a whole surname or name («Ан Тамирлан», «Ли Дмитрий»).
+    const exact = all.filter(w => w.length < MIN_QUERY_LETTERS);
+    if (q.length + exact.length < MIN_QUERY_WORDS || !q.length) return { status: 'short', results: [], total: 0 };
     const found = [];
     for (const r of records) {
       const tokens = r._t || (r._t = nameTokens(r.n));
-      if (matchesName(q, tokens)) {
+      if (matchesName(q, tokens, exact)) {
         const whole = q.filter(w => tokens.some(vs => vs.includes(w))).length;
         found.push({ r, whole });
       }
     }
-    if (!found.length) return { status: 'none', results: [], total: 0 };
+    if (!found.length) return { status: q.length < MIN_QUERY_WORDS ? 'short' : 'none', results: [], total: 0 };
     if (found.length > max) return { status: 'too_many', results: [], total: found.length };
     found.sort((a, b) => b.whole - a.whole || a.r.n.localeCompare(b.r.n, 'ru'));
     return { status: 'ok', results: found.map(f => f.r), total: found.length };

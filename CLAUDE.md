@@ -123,6 +123,8 @@ with `tools/sheet_to_students.py`. Tests: `python3 -m unittest discover -s tests
   this repo, Actions: write) is only in the script's properties, never in git. Add more files to `FILES` there.
 
 ## Page features
+- Search needs a first name and a last name, 3+ letters each; a 1–2 letter name («Ан», «Ли», «Тё») counts when typed in full
+  (`searchStudents` in `js/student-data.js`), at least one word must have 3+ letters.
 - `?s=<id>` opens one student's card (`StudentData.studentId`: hash of the folded name).
 - «Сохранить на этом устройстве» keeps ids in localStorage (`tumo-saved-students`).
 - «Добавить в Google Календарь» (calendar SVG icon, no emoji): inside each workshop block (that workshop, weekly until its end) and

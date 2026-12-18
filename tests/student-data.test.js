@@ -94,6 +94,16 @@ test('search: first name and last name, 3+ letters each, any order', () => {
   assert.strictEqual(S.searchStudents(recs, 'Xyz Abc').status, 'none');
 });
 
+test('search: a 1–2 letter surname counts when typed in full', () => {
+  const recs = ['Ан Тамирлан Александрович', 'Анаров Тамирлан', 'Тё Даниял Эдуардович', 'Дмитрий Ли'].map(n => ({ n }));
+  const names = q => S.searchStudents(recs, q).results.map(r => r.n);
+  assert.deepStrictEqual(names('Тамирлан Ан'), ['Ан Тамирлан Александрович']);
+  assert.deepStrictEqual(names('ан там'), ['Ан Тамирлан Александрович']);
+  assert.deepStrictEqual(names('Те Даниял'), ['Тё Даниял Эдуардович']);
+  assert.deepStrictEqual(names('Ли Дмитрий'), ['Дмитрий Ли']);
+  assert.strictEqual(S.searchStudents(recs, 'Ан Ли').status, 'short'); // still needs one 3+ letter word
+});
+
 test('search: Kazakh and Russian letters are interchangeable', () => {
   const recs = ['Нұртас Бердікұл', 'Әлихан Сәкенов', 'Ғалия Қасымова', 'Өмірзақ Үсенов', 'Ілияс Шоқан', 'Артём Йорданов']
     .map(n => ({ n }));
