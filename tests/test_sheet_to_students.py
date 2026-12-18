@@ -454,7 +454,8 @@ class SheetToStudentsTest(unittest.TestCase):
             title("Music II", "Вт/Пт 16:30"),
             hdr,
             st("Anna Smirnova", "anna.smirnova", "можно убрать (уже проходил)"),
-        ]})
+        ], "Декабрь по группам (live)": [["Декабрь (23.11–20.12)"], [], title("Music I", "Пн/Чт 10:30"), hdr,
+                                         st("Copy Only", "copy.only")]})
         info = {"robotics i": ("Робототехника I", "2 этаж, WR 1", "Бердиходжаев Адилбек")}
         rows = sts.read_december_groups(raw, info, today=datetime.date(2026, 11, 17))
         self.assertEqual([r["latin_name"] for r in rows if r["waitlist"]], ["Candidate One", "Wait Ing"])
@@ -483,6 +484,34 @@ class SheetToStudentsTest(unittest.TestCase):
         self.assertEqual(len(wait[9]), 1)
         sts.drop_waitlisted([wait], both)
         self.assertEqual(wait[9], [])
+
+    def test_every_month_tab_is_a_workshop_cycle(self):
+        import datetime
+        hdr = ["ФИО", "Username", "Ссылка (360)", "Коуч", "Можно убрать / куда", "Пререквизиты", "Остаётся"]
+        title = lambda ws, slot: ["записано: …", "", "", ws, slot, "", ""]  # noqa: E731
+        st = lambda name, user, note="": [name, user, "", "Elmira Shainurova", note, "", True]  # noqa: E731
+        raw = xlsx({
+            "Декабрь по группам": [["Декабрь (23.11–20.12)"], [], title("Robotics I", "Пн/Чт 10:30"), hdr,
+                                   st("Ivan Petrov", "ivan.petrov")],
+            "Январь по группам": [["Январь (11.01–07.02): записанные ученики"], [], ["3D Modeling"],
+                                  title("3D Modeling II", "Вт/Пт 14:30"), hdr, st("Ivan Petrov", "ivan.petrov"),
+                                  st("Wait Ing", "wait.ing", "waiting list")],
+            "Декабрь по группам (live)": [["Декабрь (23.11–20.12)"], [], title("Music I", "Пн/Чт 10:30"), hdr,
+                                          st("Copy Only", "copy.only")],
+            "Февраль по группам": [["Февраль: ещё без дат"], [], title("Music I", "Пн/Чт 10:30"), hdr,
+                                   st("No Dates", "no.dates")]})
+        rows = sts.read_december_groups(raw, {}, today=datetime.date(2026, 12, 18))
+        self.assertEqual([(r["latin_name"], r["title"], r["start"], r["end"], r["waitlist"]) for r in rows], [
+            ("Ivan Petrov", "Robotics I", "2026-11-23", "2026-12-20", False),
+            ("Ivan Petrov", "3D Modeling II", "2027-01-12", "2027-02-07", False),
+            ("Wait Ing", "3D Modeling II", "2027-01-12", "2027-02-07", True)])
+        # a waiting list in January takes away only January's workshop
+        rec = lambda name, email: [name, "Вторник", "10:30-12:30", "Elmira", "", "Самообучение", email, "", "", []]  # noqa: E731
+        wait = rec("Ингов Вэйт", "wait.ing@tumo.world")
+        both = [rows[0] | {"email": "wait.ing@tumo.world"}, rows[2]]
+        sts.attach_workshops([wait], both)
+        sts.drop_waitlisted([wait], both)
+        self.assertEqual([w[0] for w in wait[9]], ["Robotics I"])
 
     def test_a_student_found_by_email_is_not_claimed_by_another_email(self):
         rec = lambda name, email: [name, "", "", "Aruzhan", "", "Самообучение", email, "", "", []]  # noqa: E731
