@@ -210,6 +210,72 @@
     font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;text-decoration:none;}
   .act-btn:hover{background:var(--black);color:#fff;}
   .act-btn.saved{background:var(--purple-tint);border-color:var(--purple);color:#9b47b0;}
+  /* ---------- winter holidays banner (HOLIDAY in the script; hidden after its last day) ---------- */
+  .holiday{position:relative;overflow:hidden;margin:8px 0 28px;border-radius:24px;padding:26px 26px 22px;color:#fff;
+    background:linear-gradient(135deg,#7c3aed 0%,#a855f7 45%,#c57fd6 75%,#f0abfc 100%);
+    box-shadow:0 14px 40px -12px rgba(124,58,237,.55);isolation:isolate;}
+  .holiday[hidden]{display:none;}
+  .holiday::before{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;z-index:-1;
+    background:radial-gradient(60% 100% at 30% 100%,rgba(255,255,255,.55),transparent 70%),
+               radial-gradient(50% 90% at 80% 100%,rgba(255,255,255,.45),transparent 70%);}
+  .holiday-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .holiday-ico{font-size:34px;line-height:1;animation:hol-spin 9s linear infinite;display:inline-block;}
+  .holiday h2{margin:0;font-size:30px;font-weight:900;letter-spacing:-.01em;line-height:1.1;color:#fff;}
+  .holiday-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:4px;}
+  .holiday-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;}
+  .holiday-list li{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:12px 16px;backdrop-filter:blur(4px);}
+  .holiday-list li.main{background:#fff;color:#4c1d95;border-color:#fff;}
+  .holiday-list li.done{opacity:.55;}
+  .holiday-date{flex:0 0 auto;min-width:118px;font-weight:900;font-size:17px;line-height:1.2;}
+  .holiday-text{font-size:15px;line-height:1.35;}
+  .holiday-list li.main .holiday-text{font-weight:700;}
+  .holiday-back{margin-top:14px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;}
+  .holiday .flake{position:absolute;top:-24px;z-index:-1;color:#fff;opacity:.7;pointer-events:none;
+    animation:hol-fall linear infinite;}
+  @keyframes hol-fall{
+    0%{transform:translate(0,0) rotate(0);}
+    25%{transform:translate(14px,115px) rotate(90deg);}
+    50%{transform:translate(-10px,230px) rotate(180deg);}
+    75%{transform:translate(12px,345px) rotate(270deg);}
+    100%{transform:translate(0,460px) rotate(360deg);}}
+  /* entrance: the banner pops in, then each line slides in one after another */
+  .holiday{animation:hol-pop .7s cubic-bezier(.2,1.4,.4,1) both;}
+  @keyframes hol-pop{from{opacity:0;transform:translateY(18px) scale(.96);}to{opacity:1;transform:none;}}
+  .holiday-list li,.holiday-back{animation:hol-in .6s ease-out both;}
+  .holiday-list li:nth-child(1){animation-delay:.25s;}
+  .holiday-list li:nth-child(2){animation-delay:.4s;}
+  .holiday-back{animation-delay:.55s;}
+  @keyframes hol-in{from{opacity:0;transform:translateX(-24px);}to{opacity:1;transform:none;}}
+  .holiday-list li.done{animation-name:hol-in-done;}
+  @keyframes hol-in-done{from{opacity:0;transform:translateX(-24px);}to{opacity:.55;transform:none;}}
+  /* a light sweep across the banner every few seconds */
+  .holiday::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:-1;pointer-events:none;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.28),transparent);transform:skewX(-18deg);
+    animation:hol-shine 5.5s ease-in-out 1.2s infinite;}
+  @keyframes hol-shine{0%{left:-60%;}35%,100%{left:130%;}}
+  /* the holidays line glows; the title shimmers; the arrow nudges forward */
+  .holiday-list li.main{animation:hol-in .6s ease-out .4s both,hol-glow 2.6s ease-in-out 1.2s infinite;}
+  @keyframes hol-glow{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.0);}50%{box-shadow:0 0 0 6px rgba(255,255,255,.35),0 8px 24px -6px rgba(76,29,149,.45);}}
+  .holiday h2{background:linear-gradient(90deg,#fff 0%,#fff 40%,#fde68a 50%,#fff 60%,#fff 100%);background-size:250% 100%;
+    -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:hol-text 4s linear infinite;}
+  @keyframes hol-text{from{background-position:100% 0;}to{background-position:-150% 0;}}
+  .holiday-arrow{display:inline-block;animation:hol-nudge 1.4s ease-in-out infinite;}
+  @keyframes hol-nudge{0%,100%{transform:translateX(0);}50%{transform:translateX(6px);}}
+  .holiday .sparkle{position:absolute;z-index:-1;color:#fde68a;pointer-events:none;animation:hol-twinkle 2.4s ease-in-out infinite;}
+  @keyframes hol-twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0);}50%{opacity:1;transform:scale(1) rotate(45deg);}}
+  .holiday:hover .holiday-ico{animation-duration:1.2s;}
+  @keyframes hol-spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){
+    .holiday,.holiday *,.holiday::after{animation:none !important;}
+    .holiday .flake,.holiday .sparkle,.holiday::after{display:none;}
+    .holiday h2{-webkit-text-fill-color:#fff;}}
+  @media (max-width:560px){
+    .holiday{padding:20px 16px 18px;border-radius:20px;}
+    .holiday h2{font-size:24px;}
+    .holiday-list li{flex-direction:column;align-items:flex-start;gap:4px;}
+    .holiday-date{min-width:0;}
+  }
   .ws-block{margin-top:20px;border:2px solid var(--purple);border-radius:16px;padding:16px 20px;background:var(--purple-tint);}
   .ws-block .ws-title{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);}
   .ws-block .ws-name{font-size:20px;font-weight:900;color:var(--black);margin-top:4px;}
@@ -585,6 +651,8 @@
       <p class="lede" data-i18n="lede">Здесь вы можете легко проверить актуальное расписание занятий, день самообучения и информацию о вашем воркшопе. Чтобы узнать подробности, введите имя и фамилию учащегося — достаточно ввести первые 3 буквы каждого слова.</p>
     </div>
 
+    <section id="holiday" class="holiday" hidden aria-live="polite"></section>
+
     <div class="search-block">
       <div class="search-row">
         <input id="searchInput" class="search-input" type="search" placeholder="Имя и фамилия учащегося" autocomplete="off" autocapitalize="words" enterkeyhint="search" maxlength="120">
@@ -742,6 +810,10 @@
 
   const I18N = {
     ru:{
+      holiday:{ kicker:'TUMO Astana', title:'Зимние каникулы',
+        items:[['25 декабря', 'В центр не приходим — проводится хакатон.'],
+               ['28 декабря – 7 января', 'Зимние каникулы. В этот период центр не работает.']],
+        back:'С 8 января снова приступаем к занятиям', backNote:'по вашему индивидуальному графику' },
       heroTitle:'Добро пожаловать в TUMO Astana!',
       lede:'Здесь вы можете легко проверить актуальное расписание занятий, день самообучения и информацию о вашем воркшопе. Чтобы узнать подробности, введите имя и фамилию учащегося — достаточно ввести первые 3 буквы каждого слова.',
       noResults:'Ничего не найдено — проверьте написание или напишите нам ниже.',
@@ -813,6 +885,10 @@
       ]
     },
     kz:{
+      holiday:{ kicker:'TUMO Astana', title:'Қысқы демалыс',
+        items:[['25 желтоқсан', 'Орталыққа келмейміз — хакатон өтеді.'],
+               ['28 желтоқсан – 7 қаңтар', 'Қысқы демалыс. Бұл кезеңде орталық жұмыс істемейді.']],
+        back:'8 қаңтардан бастап сабақтар қайта басталады', backNote:'жеке кестеңіз бойынша' },
       heroTitle:'TUMO Astana‑ға қош келдіңіз!',
       lede:'Мұнда сіз өзіңіздің сабақ кестеңізді, өзіндік оқу күніңізді және воркшоп туралы өзекті ақпаратты тексере аласыз. Толығырақ білу үшін оқушының аты-жөнін енгізіңіз — әр сөздің алғашқы 3 әрпін жазу жеткілікті.',
       noResults:'Ештеңе табылмады — жазылуын тексеріңіз немесе төменде бізге жазыңыз.',
@@ -1444,12 +1520,38 @@
     renderChecklist();
   });
 
+  // Winter holidays banner: shown until HOLIDAY.until (inclusive); a line whose last day has passed is dimmed.
+  const HOLIDAY = { until: '2027-01-08', items: [['2026-12-25'], ['2027-01-07', 'main']] };
+  function renderHoliday(){
+    const el = document.getElementById('holiday');
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const day = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+    if(today > day(HOLIDAY.until)){ el.hidden = true; el.innerHTML = ''; return; }
+    const h = t('holiday');
+    const flakes = Array.from({length: 14}, (_, i) =>
+      `<span class="flake" aria-hidden="true" style="left:${(i * 7.3 + 3) % 100}%;font-size:${10 + (i * 5) % 14}px;animation-duration:${7 + (i * 3) % 8}s;animation-delay:-${(i * 1.7) % 9}s">❄</span>`).join('');
+    const sparkles = [[8, 18], [62, 10], [88, 40], [45, 70], [92, 82], [20, 88]].map(([x, y], i) =>
+      `<span class="sparkle" aria-hidden="true" style="left:${x}%;top:${y}%;font-size:${12 + (i % 3) * 5}px;animation-delay:${(i * .45).toFixed(2)}s">✦</span>`).join('');
+    const items = h.items.map(([date, text], i) => {
+      const [last, cls] = HOLIDAY.items[i];
+      const done = today > day(last);
+      return `<li class="${[cls, done ? 'done' : ''].filter(Boolean).join(' ')}"><span class="holiday-date">${date}</span><span class="holiday-text">${text}</span></li>`;
+    }).join('');
+    el.innerHTML = `${flakes}${sparkles}
+      <div class="holiday-top"><span class="holiday-ico" aria-hidden="true">❄️</span>
+        <div><div class="holiday-kicker">${h.kicker}</div><h2>${h.title}</h2></div></div>
+      <ul class="holiday-list">${items}</ul>
+      <div class="holiday-back"><span class="holiday-arrow" aria-hidden="true">▶</span><span>${h.back} — <span style="font-weight:600">${h.backNote}</span></span></div>`;
+    el.hidden = false;
+  }
+
   function setLang(lang){
     currentLang = lang;
     document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru';
     document.getElementById('langRu').classList.toggle('active', lang==='ru');
     document.getElementById('langKz').classList.toggle('active', lang==='kz');
     applyStaticI18n();
+    renderHoliday();
     input.placeholder = t('searchPlaceholder');
     renderFaq();
     renderOnbContent();

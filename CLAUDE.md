@@ -137,6 +137,9 @@ with `tools/sheet_to_students.py`. Tests: `python3 -m unittest discover -s tests
   in the card footer for the class (SL = main day weekly, onboarding = both days; hidden while a
   workshop runs). Copy link and save are icon buttons next to
   the name. (`buildIcs` stays in `js/student-data.js` but has no button.)
+- Winter holidays banner above the search («Зимние каникулы» / «Қысқы демалыс»: 25.12 hackathon, 28.12–7.01 closed,
+  back on 8.01): `HOLIDAY` + `renderHoliday` in `index.html`, texts in `I18N.*.holiday`; hides itself after `HOLIDAY.until`
+  (2027-01-08), a line whose day has passed is dimmed. Pure CSS/emoji, no image.
 - PWA manifest and icons live in `js/` so every build that publishes `js/` serves them.
 - Below the results, copied from tumo-onb-app (being shut down; all students move here): «Важные шаги для первого
   дня», «Как пройти в центр» (map `js/how-to-get-there.jpg`) and «Чек-лист нового ученика» (7 steps, ticks kept in
