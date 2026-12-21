@@ -210,6 +210,38 @@
     font:inherit;font-weight:700;font-size:14px;padding:8px 16px;border-radius:999px;cursor:pointer;text-decoration:none;}
   .act-btn:hover{background:var(--black);color:#fff;}
   .act-btn.saved{background:var(--purple-tint);border-color:var(--purple);color:#9b47b0;}
+  /* ---------- winter holidays banner (HOLIDAY in the script; hidden after its last day) ---------- */
+  .holiday{position:relative;overflow:hidden;margin:8px 0 28px;border-radius:24px;padding:26px 26px 22px;color:#fff;
+    background:linear-gradient(135deg,#7c3aed 0%,#a855f7 45%,#c57fd6 75%,#f0abfc 100%);
+    box-shadow:0 14px 40px -12px rgba(124,58,237,.55);isolation:isolate;}
+  .holiday[hidden]{display:none;}
+  .holiday::before{content:"";position:absolute;inset:auto -10% -60px -10%;height:120px;z-index:-1;
+    background:radial-gradient(60% 100% at 30% 100%,rgba(255,255,255,.55),transparent 70%),
+               radial-gradient(50% 90% at 80% 100%,rgba(255,255,255,.45),transparent 70%);}
+  .holiday-top{display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .holiday-ico{font-size:34px;line-height:1;animation:hol-spin 9s linear infinite;display:inline-block;}
+  .holiday h2{margin:0;font-size:30px;font-weight:900;letter-spacing:-.01em;line-height:1.1;color:#fff;}
+  .holiday-kicker{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:.85;margin-bottom:4px;}
+  .holiday-list{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:10px;}
+  .holiday-list li{display:flex;gap:14px;align-items:center;background:rgba(255,255,255,.16);
+    border:1px solid rgba(255,255,255,.35);border-radius:16px;padding:12px 16px;backdrop-filter:blur(4px);}
+  .holiday-list li.main{background:#fff;color:#4c1d95;border-color:#fff;}
+  .holiday-list li.done{opacity:.55;}
+  .holiday-date{flex:0 0 auto;min-width:118px;font-weight:900;font-size:17px;line-height:1.2;}
+  .holiday-text{font-size:15px;line-height:1.35;}
+  .holiday-list li.main .holiday-text{font-weight:700;}
+  .holiday-back{margin-top:14px;display:flex;align-items:center;gap:10px;font-weight:800;font-size:17px;}
+  .holiday .flake{position:absolute;top:-24px;z-index:-1;color:#fff;opacity:.7;pointer-events:none;
+    animation:hol-fall linear infinite;}
+  @keyframes hol-fall{to{transform:translateY(460px) rotate(360deg);}}
+  @keyframes hol-spin{to{transform:rotate(360deg);}}
+  @media (prefers-reduced-motion: reduce){.holiday .flake,.holiday-ico{animation:none;}.holiday .flake{display:none;}}
+  @media (max-width:560px){
+    .holiday{padding:20px 16px 18px;border-radius:20px;}
+    .holiday h2{font-size:24px;}
+    .holiday-list li{flex-direction:column;align-items:flex-start;gap:4px;}
+    .holiday-date{min-width:0;}
+  }
   .ws-block{margin-top:20px;border:2px solid var(--purple);border-radius:16px;padding:16px 20px;background:var(--purple-tint);}
   .ws-block .ws-title{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);}
   .ws-block .ws-name{font-size:20px;font-weight:900;color:var(--black);margin-top:4px;}
@@ -585,6 +617,8 @@
       <p class="lede" data-i18n="lede">Здесь вы можете легко проверить актуальное расписание занятий, день самообучения и информацию о вашем воркшопе. Чтобы узнать подробности, введите имя и фамилию учащегося — достаточно ввести первые 3 буквы каждого слова.</p>
     </div>
 
+    <section id="holiday" class="holiday" hidden aria-live="polite"></section>
+
     <div class="search-block">
       <div class="search-row">
         <input id="searchInput" class="search-input" type="search" placeholder="Имя и фамилия учащегося" autocomplete="off" autocapitalize="words" enterkeyhint="search" maxlength="120">
@@ -742,6 +776,10 @@
 
   const I18N = {
     ru:{
+      holiday:{ kicker:'TUMO Astana', title:'Зимние каникулы',
+        items:[['25 декабря', 'В центр не приходим — проводится хакатон.'],
+               ['28 декабря – 7 января', 'Зимние каникулы. В этот период центр не работает.']],
+        back:'С 8 января снова приступаем к занятиям', backNote:'по вашему индивидуальному графику' },
       heroTitle:'Добро пожаловать в TUMO Astana!',
       lede:'Здесь вы можете легко проверить актуальное расписание занятий, день самообучения и информацию о вашем воркшопе. Чтобы узнать подробности, введите имя и фамилию учащегося — достаточно ввести первые 3 буквы каждого слова.',
       noResults:'Ничего не найдено — проверьте написание или напишите нам ниже.',
@@ -813,6 +851,10 @@
       ]
     },
     kz:{
+      holiday:{ kicker:'TUMO Astana', title:'Қысқы демалыс',
+        items:[['25 желтоқсан', 'Орталыққа келмейміз — хакатон өтеді.'],
+               ['28 желтоқсан – 7 қаңтар', 'Қысқы демалыс. Бұл кезеңде орталық жұмыс істемейді.']],
+        back:'8 қаңтардан бастап сабақтар қайта басталады', backNote:'жеке кестеңіз бойынша' },
       heroTitle:'TUMO Astana‑ға қош келдіңіз!',
       lede:'Мұнда сіз өзіңіздің сабақ кестеңізді, өзіндік оқу күніңізді және воркшоп туралы өзекті ақпаратты тексере аласыз. Толығырақ білу үшін оқушының аты-жөнін енгізіңіз — әр сөздің алғашқы 3 әрпін жазу жеткілікті.',
       noResults:'Ештеңе табылмады — жазылуын тексеріңіз немесе төменде бізге жазыңыз.',
@@ -1444,12 +1486,36 @@
     renderChecklist();
   });
 
+  // Winter holidays banner: shown until HOLIDAY.until (inclusive); a line whose last day has passed is dimmed.
+  const HOLIDAY = { until: '2027-01-08', items: [['2026-12-25'], ['2027-01-07', 'main']] };
+  function renderHoliday(){
+    const el = document.getElementById('holiday');
+    const now = new Date(), today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    const day = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+    if(today > day(HOLIDAY.until)){ el.hidden = true; el.innerHTML = ''; return; }
+    const h = t('holiday');
+    const flakes = Array.from({length: 14}, (_, i) =>
+      `<span class="flake" aria-hidden="true" style="left:${(i * 7.3 + 3) % 100}%;font-size:${10 + (i * 5) % 14}px;animation-duration:${7 + (i * 3) % 8}s;animation-delay:-${(i * 1.7) % 9}s">❄</span>`).join('');
+    const items = h.items.map(([date, text], i) => {
+      const [last, cls] = HOLIDAY.items[i];
+      const done = today > day(last);
+      return `<li class="${[cls, done ? 'done' : ''].filter(Boolean).join(' ')}"><span class="holiday-date">${date}</span><span class="holiday-text">${text}</span></li>`;
+    }).join('');
+    el.innerHTML = `${flakes}
+      <div class="holiday-top"><span class="holiday-ico" aria-hidden="true">❄️</span>
+        <div><div class="holiday-kicker">${h.kicker}</div><h2>${h.title}</h2></div></div>
+      <ul class="holiday-list">${items}</ul>
+      <div class="holiday-back"><span aria-hidden="true">▶</span><span>${h.back} — <span style="font-weight:600">${h.backNote}</span></span></div>`;
+    el.hidden = false;
+  }
+
   function setLang(lang){
     currentLang = lang;
     document.documentElement.lang = lang === 'kz' ? 'kk' : 'ru';
     document.getElementById('langRu').classList.toggle('active', lang==='ru');
     document.getElementById('langKz').classList.toggle('active', lang==='kz');
     applyStaticI18n();
+    renderHoliday();
     input.placeholder = t('searchPlaceholder');
     renderFaq();
     renderOnbContent();
