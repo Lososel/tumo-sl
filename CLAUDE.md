@@ -109,6 +109,8 @@ with `tools/sheet_to_students.py`. Tests: `python3 -m unittest discover -s tests
   «Январь по группам» 11.01–07.02 = the upcoming one); copies like «… (live)» are read only when no exact tab exists.
   The dates must be in the tab's first cell («Январь (11.01–07.02): …»), else the tab is skipped with a log line. Names
   there may be «Имя Фамилия» in Latin. A waiting list takes away only that cycle's workshop.
+  **Only students with «Остаётся» ticked get the workshop**; an empty / unticked box = not shown (logged as
+  ««Остаётся» не отмечено»). Waiting-list rows are read regardless (they remove that cycle's workshop).
   The card shows the latest finished workshop as «Прошедший воркшоп» (KZ «Өткен воркшоп», muted, no calendar button,
   `previous` in `workshopTimeline`), below «Текущий» / «Следующий».
 - **The site shows the running and the upcoming workshop** (`SHOW_WORKSHOPS = true` in `index.html`, since the
