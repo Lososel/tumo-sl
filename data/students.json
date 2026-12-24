@@ -1,5 +1,5 @@
 {"fields":["name", "day", "time", "coach", "exCoach", "stage", "email", "room", "status", "workshops"],
-"updated":"2026-12-24T10:19:34+00:00",
+"updated":"2026-12-24T10:24:52+00:00",
 "students":[
 ["Аскерұлы Есбер","Понедельник","10:30-12:30","Gulnaz","Gulnaz","Самообучение","askeruly.esber@tumo.world","","",[]],
 ["Таир Карабалиев","Понедельник","10:30-12:30","Gulnaz","Aruzhan","Самообучение","tair.karabaliev@tumo.world","","",[]],
@@ -3108,8 +3108,8 @@
 ["Қанат Ерасыл Қуатжанұлы","Вторник","14:30-16:30","Dariga","Aruzhan Torebek","Самообучение","yerasyl.qanat@tumo.world","3 этаж, зона SL","",[["Моушн Графика I","3 этаж, WR 7","Санакбеков Алишер","Вт, Пт 14:30–16:30","2027-01-12","2027-02-07",""]],"6"],
 ["Мұханбет Айсұлтан Қасымұлы","Пятница","14:30-16:30","Aruzhan","Aruzhan Torebek","Самообучение","aisultan.muhanbet@tumo.world","3 этаж, зона SL","",[],"6"],
 ["Зағыпар Тамина Айдарқызы","Вторник","14:30-16:30","Dariga","Aruzhan Torebek","Самообучение","tamina.zagypar@tumo.world","3 этаж, зона SL","",[],"6"],
-["Балгужин Аян Медетович","Вторник","14:30-16:30","Dariga","Aruzhan Torebek","Самообучение","ayan.balguzhin@tumo.world","3 этаж, зона SL","",[],"6"],
-["Сәндібек Әмір Нұрбекұлы","Вторник","14:30-16:30","Dariga","Aruzhan Torebek","Самообучение","amir.sandibek@tumo.world","3 этаж, зона SL","",[],"6"],
+["Балгужин Аян Медетович","Вторник","14:30-16:30","Takhmina","Aruzhan Torebek","Самообучение","ayan.balguzhin@tumo.world","3 этаж, зона SL","",[],"6"],
+["Сәндібек Әмір Нұрбекұлы","Вторник","14:30-16:30","Takhmina","Aruzhan Torebek","Самообучение","amir.sandibek@tumo.world","3 этаж, зона SL","",[],"6"],
 ["Серік Аян Асанұлы","Пятница","14:30-16:30","Aruzhan","Aruzhan Torebek","Самообучение","ayan.serik@tumo.world","3 этаж, зона SL","",[],"6"],
 ["Сүлеймен Айғаным Бірімжанқызы","Пятница","14:30-16:30","Aruzhan","Aruzhan Torebek","Самообучение","aiganym.suleyman@tumo.world","3 этаж, зона SL","",[],"6"],
 ["Биктасов Мансур Рустамулы","Пятница","14:30-16:30","Takhmina","Aruzhan Torebek","Самообучение","mansur.biktasov@tumo.world","3 этаж, зона SL","",[],"6"],
