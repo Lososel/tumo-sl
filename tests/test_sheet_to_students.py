@@ -439,7 +439,7 @@ class SheetToStudentsTest(unittest.TestCase):
         import datetime
         hdr = ["ФИО", "Username", "Ссылка (360)", "Коуч", "Можно убрать / куда", "Пререквизиты", "Остаётся"]
         title = lambda ws, slot: ["записано: …", "", "", ws, slot, "", ""]  # noqa: E731
-        st = lambda name, user, note="", x="": [name, user, "https://360.ast.tumo.world/reg/view?id=1", "Almas Musalimov", note, x, False]  # noqa: E731
+        st = lambda name, user, note="", x="": [name, user, "https://360.ast.tumo.world/reg/view?id=1", "Almas Musalimov", note, x, True]  # noqa: E731
         raw = xlsx({"Декабрь по группам": [
             ["Декабрь (23.11–20.12): записанные ученики по воркшопам"], [],
             ["Robotics"] + [""] * 6 + ["Robotics"],
@@ -484,6 +484,17 @@ class SheetToStudentsTest(unittest.TestCase):
         self.assertEqual(len(wait[9]), 1)
         sts.drop_waitlisted([wait], both)
         self.assertEqual(wait[9], [])
+
+    def test_only_students_with_stays_ticked_get_the_workshop(self):
+        import datetime
+        hdr = ["ФИО", "Username", "Ссылка (360)", "Коуч", "Можно убрать / куда", "Пререквизиты", "Остаётся"]
+        title = ["записано: …", "", "", "Music I", "Пн/Чт 10:30", "", ""]
+        st = lambda name, user, tick: [name, user, "", "Elmira Shainurova", "", "", tick]  # noqa: E731
+        raw = xlsx({"Январь по группам": [["Январь (11.01–07.02)"], [], title, hdr,
+                                         st("Ivan Petrov", "ivan.petrov", True), st("Empty Box", "empty.box", None),
+                                         st("Un Ticked", "un.ticked", False), st("Text True", "text.true", "TRUE")]})
+        rows = sts.read_december_groups(raw, {}, today=datetime.date(2026, 12, 23))
+        self.assertEqual([r["latin_name"] for r in rows], ["Ivan Petrov", "Text True"])
 
     def test_every_month_tab_is_a_workshop_cycle(self):
         import datetime
