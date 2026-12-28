@@ -1,5 +1,5 @@
 {"fields":["name", "day", "time", "coach", "exCoach", "stage", "email", "room", "status", "workshops"],
-"updated":"2026-12-28T11:35:02+00:00",
+"updated":"2026-12-28T11:59:29+00:00",
 "students":[
 ["Аскерұлы Есбер","Понедельник","10:30-12:30","Gulnaz","Gulnaz","Самообучение","askeruly.esber@tumo.world","","",[]],
 ["Таир Карабалиев","Понедельник","10:30-12:30","Gulnaz","Aruzhan","Самообучение","tair.karabaliev@tumo.world","","",[]],
@@ -2826,7 +2826,7 @@
 ["Куанышбаева Сабира Серикмуратовна","Понедельник","14:30-16:30","Alinur","Aruzhan Torebek","Самообучение","sabira.kuanyshbaeva@tumo.world","3 этаж, зона SL","",[],"6"],
 ["Сактай Әділ Жанатұлы","Понедельник","14:30-16:30","Alinur","Aruzhan Torebek","Самообучение","adil.saktay@tumo.world","3 этаж, зона SL","",[],"6"],
 ["Сағындық Дәрмен Ерланұлы","Понедельник","14:30-16:30","Alinur","Aruzhan Torebek","Самообучение","darmen.sagyndyk@tumo.world","3 этаж, зона SL","",[],"6"],
-["Әбіқұл Санжар Бауыржанұлы","Понедельник","14:30-16:30","Alinur","Aruzhan Torebek","Самообучение","sanzhar.abikul@tumo.world","3 этаж, зона SL","",[],"6"],
+["Әбіқұл Санжар Бауыржанұлы","","","","","Онбординг","","","inactive",[]],
 ["Абай Адия Асқарқызы","Понедельник","14:30-16:30","Alinur","Aruzhan Torebek","Самообучение","adiya.abay@tumo.world","3 этаж, зона SL","",[],"6"],
 ["Гемалетдинов Равиль Рустамович","Понедельник","14:30-16:30","Alinur","Aruzhan Torebek","Самообучение","ravil.gemaletdinov@tumo.world","3 этаж, зона SL","",[],"6"],
 ["Айбекқызы Айым","Четверг","14:30-16:30","Nurai","Aruzhan Torebek","Самообучение","aiym.aibekkyzy@tumo.world","3 этаж, зона SL","",[],"6"],
