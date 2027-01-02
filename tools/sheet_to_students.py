@@ -577,6 +577,7 @@ def _read_month_groups(ws, info, today):
     end = datetime.date(start.year + (int(m.group(4)) < start.month), int(m.group(4)), int(m.group(3)))
     cell = lambda r, c: clean_ws(rows[r][c]) if c < len(rows[r]) else ""  # noqa: E731
     out = []
+    skipped = 0
     for i, r in enumerate(rows):
         for c in range(0, len(r), 7):
             slot = SLOT_RE.match(cell(i, c + 4)) if c + 4 < len(r) else None
@@ -587,16 +588,24 @@ def _read_month_groups(ws, info, today):
             day0 = start + datetime.timedelta(days=(0 if days[0] == "Пн" else 1) - start.weekday())
             h, mm = int(slot.group(2)), slot.group(3)
             t, room, leader = info.get(title.lower(), (title, "", ""))
+            # the table has an «Остаётся» tick column (in its «ФИО» header): only ticked students are enrolled
+            stays_col = any(cell(k, c).lower() == "фио" and STAYS_RE.search(cell(k, c + 6))
+                            for k in range(i + 1, min(i + 3, len(rows))))
             for j in range(i + 2, len(rows)):  # the student rows below the «ФИО» header
                 name = cell(j, c)
                 nxt = j + 1 < len(rows) and SLOT_RE.match(cell(j + 1, c + 4))
                 if SLOT_RE.match(cell(j, c + 4)) or nxt:  # the next workshop's title (and its band label)
                     break
                 if name.lower() == "фио":
+                    stays_col = STAYS_RE.search(cell(j, c + 6)) is not None
                     continue
                 if not name or NOT_ENROLLED_RE.search(cell(j, c + 4)):
                     continue
                 waitlist = bool(WAITLIST_RE.search(cell(j, c + 4)))
+                # waiting-list rows are kept: they take away that cycle's workshop (drop_waitlisted)
+                if stays_col and not waitlist and not is_ticked(rows[j][c + 6] if c + 6 < len(rows[j]) else None):
+                    skipped += 1
+                    continue
                 user = cell(j, c + 1).lower()
                 email = f"{user}@tumo.world" if re.fullmatch(r"[a-z0-9._%+-]+", user) else ""
                 # no username and a Cyrillic name: match it like the master sheet's own names
@@ -606,7 +615,19 @@ def _read_month_groups(ws, info, today):
                             "time": f"{days[0]}, {days[1]} {h:02d}:{mm}–{h + 2:02d}:{mm}",
                             "start": day0.isoformat(), "end": end.isoformat(), "changed": "",
                             "key": title.lower(), "waitlist": waitlist})
+    if skipped:
+        print(f"  [{ws.title}] «Остаётся» не отмечено — не показываются: {skipped}", file=sys.stderr)
     return out
+
+
+STAYS_RE = re.compile(r"оста[её]тся", re.I)
+
+
+def is_ticked(value):
+    """A checkbox cell: True / «TRUE» / ✓ / да / x count as ticked; empty or FALSE don't."""
+    if isinstance(value, bool):
+        return value
+    return clean_ws(value or "").lower() in {"true", "✓", "✔", "☑", "да", "x", "х", "1", "+"}
 
 
 def drop_waitlisted(students, workshop_rows):
